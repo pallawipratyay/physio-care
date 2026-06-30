@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physiotherapy Website</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="home-page">
+    <nav class="navbar">
+        <a href="/" class="logo" aria-label="Physio Care Home">
+            <img src="{{ url_for('static', filename='images/logo3.png') }}" alt="Physio Care Logo">
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="/login" class="login-btn">Doctor Login</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="hero-section" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">PHYSIOTHERAPIST</p>
+                <h1>Expert Physiotherapy Care</h1>
+                <p class="hero-subtitle">Helping you recover faster and live pain-free.</p>
+
+                <button class="btn" onclick="openForm()">BOOK NOW</button>
+
+                <div class="contact-info" id="contact">
+                    <h2>Contact Us</h2>
+
+                    <div class="contact-avatar">
+                        <img src="{{ url_for('static', filename='images/doctor.png') }}" alt="Dr. Pranav Pratyay">
+                    </div>
+
+                    <h3>Dr. Pranav Pratyay</h3>
+                    <div class="details">
+                        <p>BPT , MPT (MSK & Orthopaedic)</p>
+                   </div>
+                    <p>Phone: +91 7903209376</p>
+                    <p>Email: pranavpratyay@gmail.com</p>
+                    <p>Location: Raipur, Chhattisgarh, India</p>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="{{ url_for('static', filename='images/doctor2.png') }}" alt="Physiotherapy care">
+            </div>
+        </section>
+    </main>
+
+    <div class="popup-form" id="appointmentForm">
+        <div class="form-content">
+            <button type="button" class="close-btn" onclick="closeForm()" aria-label="Close appointment form">x</button>
+
+            <h2>Book Appointment</h2>
+
+            <form action="/book_appointment" method="POST">
+                <input type="text" name="name" placeholder="Patient Name" required>
+                <input type="tel" name="contact" placeholder="Phone Number" required>
+                <input type="number" name="age" placeholder="Age" required>
+                <input type="email" name="email" placeholder="Patient Email" required>
+                <input type="date" name="date" required>
+                <textarea name="address" placeholder="Address" required></textarea>
+                <textarea name="problem" placeholder="Health Problem" required></textarea>
+                <button type="submit">Confirm Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openForm() {
+            document.getElementById("appointmentForm").style.display = "flex";
+        }
+
+        function closeForm() {
+            document.getElementById("appointmentForm").style.display = "none";
+        }
+    </script>
+</body>
+</html>

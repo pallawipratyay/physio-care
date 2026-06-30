@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Appointment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-page">
+    <div class="form-page">
+        <div class="form-panel">
+            <div class="form-heading">
+                <div>
+                    <h1>Edit Appointment</h1>
+                    <p>Update patient details, appointment date and status.</p>
+                </div>
+                <a href="/dashboard" class="back">Back</a>
+            </div>
+
+            <form action="/edit_appointment/{{ patient[0] }}" method="POST" class="appointment-grid">
+                <input type="text" name="name" value="{{ patient[1] }}" placeholder="Patient Name" required>
+                <input type="tel" name="contact" value="{{ patient[2] }}" placeholder="Phone Number" required>
+                <input type="email" name="email" value="{{ patient[3] }}" placeholder="Patient Email" required>
+                <input type="number" name="age" value="{{ patient[4] }}" placeholder="Age" required>
+                <input type="date" name="date" value="{{ patient[5] }}" required>
+
+                <select name="status" required>
+                    <option value="Pending" {% if patient[8] == 'Pending' %}selected{% endif %}>Pending</option>
+                    <option value="Confirmed" {% if patient[8] == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+                    <option value="Completed" {% if patient[8] == 'Completed' %}selected{% endif %}>Completed</option>
+                    <option value="Cancelled" {% if patient[8] == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                </select>
+
+                <textarea name="address" placeholder="Address" required>{{ patient[6] }}</textarea>
+                <textarea name="problem" placeholder="Health Problem" required>{{ patient[7] }}</textarea>
+                <button type="submit">Update Appointment</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
