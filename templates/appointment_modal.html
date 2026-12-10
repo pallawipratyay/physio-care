@@ -1,0 +1,23 @@
+<div class="appointment-modal" id="appointmentModal" aria-hidden="true">
+    <div class="appointment-dialog" role="dialog" aria-modal="true" aria-labelledby="appointmentTitle">
+        <button class="modal-close" type="button" data-close-appointment aria-label="Close appointment form">&times;</button>
+        <h2 id="appointmentTitle">Book Appointment</h2>
+        <form action="{{ url_for('book_appointment') }}" method="POST" class="appointment-grid">
+            <input type="text" name="name" placeholder="Patient Name" required>
+            <input type="number" name="age" placeholder="Age" min="1" max="110" required>
+            <select name="gender" required>
+                <option value="">Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+            <input type="tel" name="contact" placeholder="Phone Number" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="date" name="date" required>
+            <input type="time" name="preferred_time" required>
+            <textarea name="address" placeholder="Address" required></textarea>
+            <textarea name="problem" placeholder="Describe the problem" required></textarea>
+            <button class="btn btn-sky full-row" type="submit">Submit Appointment</button>
+        </form>
+    </div>
+</div>

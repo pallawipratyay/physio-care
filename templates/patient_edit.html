@@ -1,0 +1,29 @@
+{% extends "patient_layout.html" %}
+{% block patient_title %}Edit {{ patient.name or 'Patient' }} | Pranav Physio{% endblock %}
+{% block patient_heading %}Edit Patient{% endblock %}
+{% block patient_content %}
+<section class="panel patient-edit-panel">
+    <div class="patients-panel-heading">
+        <div>
+            <h2>Patient information</h2>
+            <p>Update this patient's contact and profile details.</p>
+        </div>
+        <a class="btn btn-outline-dash" href="{{ url_for('patient_profile', patient_id=patient.patient_id) }}"><i class="bi bi-arrow-left"></i> Back to profile</a>
+    </div>
+    <form method="POST" class="patient-edit-form">
+        <label>Full name<input name="name" value="{{ patient.name or '' }}" required maxlength="120"></label>
+        <label>Age<input type="number" name="age" value="{{ patient.age or '' }}" min="1" max="120"></label>
+        <label>Gender<select name="gender">
+            <option value="">Not specified</option>
+            {% for gender in ['Male', 'Female', 'Other'] %}<option value="{{ gender }}" {% if patient.gender == gender %}selected{% endif %}>{{ gender }}</option>{% endfor %}
+        </select></label>
+        <label>Phone<input type="tel" name="phone" value="{{ patient.phone or '' }}" autocomplete="tel"></label>
+        <label>Email<input type="email" name="email" value="{{ patient.email or '' }}" autocomplete="email"></label>
+        <label class="edit-address">Address<textarea name="address" rows="3">{{ patient.address or '' }}</textarea></label>
+        <div class="patient-edit-actions">
+            <a class="btn btn-outline-dash" href="{{ url_for('patient_profile', patient_id=patient.patient_id) }}">Cancel</a>
+            <button class="btn btn-primary-dash" type="submit"><i class="bi bi-check2"></i> Save Changes</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}About Doctor | Dr. Pranav Pratyay{% endblock %}
+{% block content %}
+<nav class="navbar navbar-expand-lg clinic-nav fixed-top compact-nav">
+    <div class="container">
+        <a class="navbar-brand brand-lockup" href="{{ url_for('home') }}">
+            <img src="{{ url_for('static', filename='images/logo3.png') }}" alt="Clinic logo">
+            <span>Pratyay Physio</span>
+        </a>
+        <div class="ms-auto"><a class="btn btn-sky" href="{{ url_for('home') }}">Home</a></div>
+    </div>
+</nav>
+<main class="page-main">
+    <section class="section band-white">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <img class="doctor-portrait tall" src="{{ url_for('static', filename='images/doctor.png') }}" alt="Dr. Pranav Pratyay">
+                </div>
+                <div class="col-lg-7" data-aos="fade-up">
+                    <p class="section-kicker">About Doctor</p>
+                    <h1>Dr. Pranav Pratyay</h1>
+                    <p class="lead">Dr. Pranav Pratyay is a physiotherapist specializing in musculoskeletal and orthopaedic rehabilitation. His care focuses on accurate assessment, manual therapy, progressive exercise prescription and practical education for long-term recovery.</p>
+                    <div class="profile-grid">
+                        <div><strong>Qualification</strong><span>BPT, MPT (MSK & Orthopaedic)</span></div>
+                        <div><strong>Experience</strong><span>3+ years in clinical physiotherapy and rehabilitation planning</span></div>
+                        <div><strong>Specialization</strong><span>Physiotherapy, sports injury rehabilitation, manual therapy and post surgery rehabilitation</span></div>
+                        <div><strong>Location</strong><span>Raipur, Chhattisgarh, India</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container">
+            <div class="section-heading" data-aos="fade-up">
+                <p class="section-kicker">Professional Timeline</p>
+                <h2>A structured clinical approach</h2>
+            </div>
+            <div class="timeline">
+                <div data-aos="fade-up"><strong>Assessment</strong><p>Detailed pain, posture, mobility, strength and functional evaluation.</p></div>
+                <div data-aos="fade-up"><strong>Treatment Planning</strong><p>Personalized therapy goals designed around the patient condition and lifestyle.</p></div>
+                <div data-aos="fade-up"><strong>Rehabilitation</strong><p>Manual therapy, exercise progression, pain education and home care guidance.</p></div>
+                <div data-aos="fade-up"><strong>Follow-up</strong><p>Progress tracking with next visit planning and preventive advice.</p></div>
+            </div>
+        </div>
+    </section>
+    <section class="section band-white">
+        <div class="container">
+            <div class="section-heading" data-aos="fade-up">
+                <p class="section-kicker">Achievements and Certificates</p>
+                <h2>Trusted care for recovery-focused patients</h2>
+            </div>
+            <div class="certificate-grid">
+                <div data-aos="zoom-in">Musculoskeletal and Orthopaedic Physiotherapy</div>
+                <div data-aos="zoom-in">Sports Injury Rehabilitation Planning</div>
+                <div data-aos="zoom-in">Manual Therapy and Exercise Prescription</div>
+            </div>
+        </div>
+    </section>
+</main>
+{% include "footer.html" %}
+{% endblock %}

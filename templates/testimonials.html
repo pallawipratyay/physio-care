@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Testimonials | Dr. Pranav Pratyay{% endblock %}
+
+{% block content %}
+<nav class="navbar navbar-expand-lg clinic-nav fixed-top compact-nav">
+    <div class="container">
+        <a class="navbar-brand brand-lockup" href="{{ url_for('home') }}">
+            <img src="{{ url_for('static', filename='images/logo3.png') }}" alt="Clinic logo">
+            <span>Pratyay Physio</span>
+        </a>
+        <div class="ms-auto"><a class="btn btn-sky" href="{{ url_for('home') }}">Home</a></div>
+    </div>
+</nav>
+
+<main class="page-main">
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-heading text-white" data-aos="fade-up">
+                <p class="section-kicker text-sky">Testimonials</p>
+                <h1>Patients trust the recovery process</h1>
+            </div>
+
+            {% if reviews and reviews|length > 0 %}
+            <div id="testimonialSlider" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+                <div class="carousel-inner">
+                    {% for r in reviews %}
+                    <div class="carousel-item {% if loop.first %}active{% endif %}">
+                        <div class="testimonial-card">
+                            <div class="testimonial-avatar" aria-hidden="true"></div>
+                            <div>
+                                <div class="stars" aria-label="Rating">
+                                    {% for i in range(r.rating) %}★{% endfor %}
+                                    {% for i in range(5 - r.rating) %}☆{% endfor %}
+                                </div>
+                                <p>{{ r.review }}</p>
+                                <strong>{{ r.patient_name }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialSlider" data-bs-slide="prev" aria-label="Previous testimonial">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#testimonialSlider" data-bs-slide="next" aria-label="Next testimonial">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+            {% else %}
+            <div class="email-note mt-3">No patient reviews yet. Be the first to share your experience.</div>
+            {% endif %}
+
+            <div class="mt-4">
+                <div class="appointment-dialog" style="width: 100%; max-width: 860px; margin: 0 auto;">
+                    <h2 style="color: var(--navy); margin: 0 0 18px;">Submit a Review</h2>
+
+                    <form class="appointment-grid" method="POST" action="{{ url_for('reviews') }}">
+                        <div class="col-12">
+                            <label class="form-label" style="color: var(--navy); font-weight: 800;">Patient Name</label>
+                            <input type="text" name="patient_name" class="form-control" required>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label class="form-label" style="color: var(--navy); font-weight: 800;">Star Rating (1-5)</label>
+                            <select name="rating" class="form-select" required>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label" style="color: var(--navy); font-weight: 800;">Review Message</label>
+                            <textarea name="review" class="form-control" rows="4" required></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-sky w-100">Submit Review</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+{% include "footer.html" %}
+{% endblock %}
+

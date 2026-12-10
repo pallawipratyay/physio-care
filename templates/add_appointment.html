@@ -1,33 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Appointment</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body class="dashboard-page">
-    <div class="form-page">
-        <div class="form-panel">
-            <div class="form-heading">
-                <div>
-                    <h1>Add Appointment</h1>
-                    <p>Create a new patient booking from the doctor dashboard.</p>
-                </div>
-                <a href="/dashboard" class="back">Back</a>
+{% extends "base.html" %}
+{% block title %}Add Appointment | Doctor Dashboard{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">{% endblock %}
+{% block body_class %}dashboard-body{% endblock %}
+{% block content %}
+<main class="form-page">
+    <section class="panel form-panel">
+        <div class="panel-heading">
+            <div>
+                <h1>Add Appointment</h1>
+                <p>Create a new appointment from the doctor dashboard.</p>
             </div>
-
-            <form action="/add_appointment" method="POST" class="appointment-grid">
-                <input type="text" name="name" placeholder="Patient Name" required>
-                <input type="tel" name="contact" placeholder="Phone Number" required>
-                <input type="email" name="email" placeholder="Patient Email" required>
-                <input type="number" name="age" placeholder="Age" required>
-                <input type="date" name="date" required>
-                <textarea name="address" placeholder="Address" required></textarea>
-                <textarea name="problem" placeholder="Health Problem" required></textarea>
-                <button type="submit">Add Appointment</button>
-            </form>
+            <a class="btn btn-light" href="{{ url_for('dashboard') }}">Back</a>
         </div>
-    </div>
-</body>
-</html>
+        <form method="POST" class="appointment-grid">
+            <input type="text" name="name" placeholder="Patient Name" required>
+            <input type="number" name="age" placeholder="Age" min="1" max="110" required>
+            <select name="gender" required>
+                <option value="">Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+            <input type="tel" name="contact" placeholder="Phone Number" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="date" name="date" required>
+            <input type="time" name="preferred_time" required>
+            <select name="status" required>
+                <option>Confirmed</option>
+                <option>Pending</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+            </select>
+            <textarea name="address" placeholder="Address" required></textarea>
+            <textarea name="problem" placeholder="Health Problem" required></textarea>
+            <button class="btn btn-sky full-row" type="submit">Add Appointment</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

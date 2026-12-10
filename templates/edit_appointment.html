@@ -1,41 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Appointment</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body class="dashboard-page">
-    <div class="form-page">
-        <div class="form-panel">
-            <div class="form-heading">
-                <div>
-                    <h1>Edit Appointment</h1>
-                    <p>Update patient details, appointment date and status.</p>
-                </div>
-                <a href="/dashboard" class="back">Back</a>
+{% extends "base.html" %}
+{% block title %}Edit Appointment | Doctor Dashboard{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">{% endblock %}
+{% block body_class %}dashboard-body{% endblock %}
+{% block content %}
+<main class="form-page">
+    <section class="panel form-panel">
+        <div class="panel-heading">
+            <div>
+                <h1>Edit Appointment</h1>
+                <p>Update patient information, timing and appointment status.</p>
             </div>
-
-            <form action="/edit_appointment/{{ patient[0] }}" method="POST" class="appointment-grid">
-                <input type="text" name="name" value="{{ patient[1] }}" placeholder="Patient Name" required>
-                <input type="tel" name="contact" value="{{ patient[2] }}" placeholder="Phone Number" required>
-                <input type="email" name="email" value="{{ patient[3] }}" placeholder="Patient Email" required>
-                <input type="number" name="age" value="{{ patient[4] }}" placeholder="Age" required>
-                <input type="date" name="date" value="{{ patient[5] }}" required>
-
-                <select name="status" required>
-                    <option value="Pending" {% if patient[8] == 'Pending' %}selected{% endif %}>Pending</option>
-                    <option value="Confirmed" {% if patient[8] == 'Confirmed' %}selected{% endif %}>Confirmed</option>
-                    <option value="Completed" {% if patient[8] == 'Completed' %}selected{% endif %}>Completed</option>
-                    <option value="Cancelled" {% if patient[8] == 'Cancelled' %}selected{% endif %}>Cancelled</option>
-                </select>
-
-                <textarea name="address" placeholder="Address" required>{{ patient[6] }}</textarea>
-                <textarea name="problem" placeholder="Health Problem" required>{{ patient[7] }}</textarea>
-                <button type="submit">Update Appointment</button>
-            </form>
+            <a class="btn btn-light" href="{{ url_for('dashboard') }}">Back</a>
         </div>
-    </div>
-</body>
-</html>
+        <form method="POST" class="appointment-grid">
+            <input type="text" name="name" value="{{ patient.name }}" placeholder="Patient Name" required>
+            <input type="number" name="age" value="{{ patient.age }}" placeholder="Age" min="1" max="110" required>
+            <select name="gender" required>
+                {% for gender in ['Male', 'Female', 'Other'] %}
+                <option value="{{ gender }}" {% if patient.gender == gender %}selected{% endif %}>{{ gender }}</option>
+                {% endfor %}
+            </select>
+            <input type="tel" name="contact" value="{{ patient.contact }}" placeholder="Phone Number" required>
+            <input type="email" name="email" value="{{ patient.email }}" placeholder="Email Address" required>
+            <input type="date" name="date" value="{{ patient.date }}" required>
+            <input type="time" name="preferred_time" value="{{ patient.preferred_time }}" required>
+            <select name="status" required>
+                {% for status in ['Pending', 'Confirmed', 'Completed', 'Cancelled'] %}
+                <option value="{{ status }}" {% if patient.status == status %}selected{% endif %}>{{ status }}</option>
+                {% endfor %}
+            </select>
+            <textarea name="address" placeholder="Address" required>{{ patient.address }}</textarea>
+            <textarea name="problem" placeholder="Health Problem" required>{{ patient.problem }}</textarea>
+            <button class="btn btn-sky full-row" type="submit">Update Appointment</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

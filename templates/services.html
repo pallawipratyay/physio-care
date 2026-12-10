@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Services | Dr. Pranav Pratyay Physiotherapy{% endblock %}
+{% block content %}
+<nav class="navbar navbar-expand-lg clinic-nav fixed-top compact-nav">
+    <div class="container">
+        <a class="navbar-brand brand-lockup" href="{{ url_for('home') }}">
+            <img src="{{ url_for('static', filename='images/logo3.png') }}" alt="Clinic logo">
+            <span>Pratyay Physio</span>
+        </a>
+        <div class="ms-auto"><a class="btn btn-sky" href="{{ url_for('home') }}">Home</a></div>
+    </div>
+</nav>
+<main class="page-main">
+    <section class="section">
+        <div class="container">
+            <div class="section-heading text-white" data-aos="fade-up">
+                <p class="section-kicker text-sky">Services</p>
+                <h1>Complete physiotherapy services</h1>
+            </div>
+            <div class="service-grid services-grid">
+                {% for image_file, title, desc in services %}
+                <article class="service-card" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 60 }}">
+                    <img src="{{ url_for('static', filename='images/' ~ image_file) }}" alt="{{ title }}" loading="lazy" onerror="this.src='{{ url_for('static', filename='images/backpain.png') }}'">
+
+                    <div class="service-card-body">
+                        <h2>{{ title }}</h2>
+                        <p>{{ desc }}</p>
+                        <a class="btn btn-sky service-book-btn" href="{{ url_for('login') }}">Book Appointment</a>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</main>
+{% include "footer.html" %}
+{% endblock %}

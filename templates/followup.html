@@ -1,60 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patient Follow-Up</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>Patient Follow-Up</h1>
-            <p>Review patient details and update doctor notes</p>
-        </div>
-
-        <div class="card followup-card">
-            <div class="info">
-                <div class="box">
-                    <div class="label">Patient Name</div>
-                    {{ patient[1] }}
-                </div>
-
-                <div class="box">
-                    <div class="label">Phone</div>
-                    {{ patient[2] }}
-                </div>
-
-                <div class="box">
-                    <div class="label">Email</div>
-                    {{ patient[3] }}
-                </div>
-
-                <div class="box">
-                    <div class="label">Age</div>
-                    {{ patient[4] }}
-                </div>
-
-                <div class="box">
-                    <div class="label">Appointment Date</div>
-                    {{ patient[5] }}
-                </div>
-
-                <div class="box">
-                    <div class="label">Problem</div>
-                    {{ patient[7] }}
-                </div>
+{% extends "base.html" %}
+{% block title %}Follow-up | Doctor Dashboard{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/followup.css') }}">
+{% endblock %}
+{% block body_class %}dashboard-body{% endblock %}
+{% block content %}
+<main class="form-page">
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <h1>Follow-up System</h1>
+                <p>{{ patient.name }} | {{ patient.contact }} | {{ patient.problem }}</p>
             </div>
-
-            <h3 class="notes-title">Doctor Notes</h3>
-
-            <form action="/save_followup/{{ patient[0] }}" method="POST">
-                <textarea name="notes" placeholder="Write follow-up notes here..." required>{{ patient[9] }}</textarea>
-
-                <button type="submit" class="btn">Save Follow-Up</button>
-                <a href="/dashboard" class="back">Back Dashboard</a>
-            </form>
+            <a class="btn btn-light" href="{{ url_for('dashboard') }}">Back</a>
         </div>
-    </div>
-</body>
-</html>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+        <form action="{{ url_for('save_followup', id=patient.id) }}" method="POST" class="followup-grid">
+            <textarea name="clinical_findings" placeholder="Clinical Findings" required></textarea>
+            <input type="number" name="pain_scale" min="0" max="10" placeholder="Pain Scale 0-10" required>
+            <textarea name="diagnosis" placeholder="Diagnosis" required></textarea>
+            <textarea name="treatment_given" placeholder="Treatment Given" required></textarea>
+            <textarea name="exercise_prescription" placeholder="Exercise Prescription" required></textarea>
+            <textarea name="medicine_advice" placeholder="Medicine Advice"></textarea>
+            <textarea name="precautions" placeholder="Precautions" required></textarea>
+            <input type="date" name="next_visit_date" required>
+            <textarea class="full-row" name="additional_notes" placeholder="Additional Notes"></textarea>
+            <button class="btn btn-sky full-row" type="submit">Save Follow-up</button>
+        </form>
+    </section>
+    <section class="panel mt-4">
+        <div class="panel-heading"><h2>Previous Follow-up History</h2></div>
+        {% for item in followups %}
+        <article class="history-item">
+            <strong>{{ item.created_at }}</strong>
+            <div class="history-grid">
+                <p><b>Clinical Findings:</b> {{ item.clinical_findings }}</p>
+                <p><b>Pain Scale:</b> {{ item.pain_scale }}</p>
+                <p><b>Diagnosis:</b> {{ item.diagnosis }}</p>
+                <p><b>Treatment:</b> {{ item.treatment_given }}</p>
+                <p><b>Exercise:</b> {{ item.exercise_prescription }}</p>
+                <p><b>Medicine:</b> {{ item.medicine_advice or 'N/A' }}</p>
+                <p><b>Precautions:</b> {{ item.precautions }}</p>
+                <p><b>Next Visit:</b> {{ item.next_visit_date }}</p>
+                <p class="full-row"><b>Notes:</b> {{ item.additional_notes or 'N/A' }}</p>
+            </div>
+            <button class="btn btn-light" type="button" onclick="window.print()">Print Follow-up</button>
+        </article>
+        {% else %}
+        <p class="empty-state">No follow-up history has been saved yet.</p>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}

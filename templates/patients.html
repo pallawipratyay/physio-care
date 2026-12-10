@@ -1,0 +1,73 @@
+{% extends "patient_layout.html" %}
+{% block patient_title %}Patients | Pranav Physio{% endblock %}
+{% block patient_heading %}Patient Directory{% endblock %}
+{% block patient_content %}
+<section class="panel patients-panel">
+    <div class="patients-panel-heading">
+        <div>
+            <h2>Patients</h2>
+            <p>Unique patient records and their care history</p>
+        </div>
+        <span class="records-badge"><i class="bi bi-people"></i> {{ total_count }} patients</span>
+    </div>
+
+    <form class="patient-search" method="GET" action="{{ url_for('patients') }}">
+        <label class="patient-search-box">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" name="search" value="{{ search }}" placeholder="Search name, phone or email" aria-label="Search patients">
+        </label>
+        <button class="btn btn-primary-dash" type="submit"><i class="bi bi-search"></i> Search</button>
+        {% if search %}<a class="btn btn-outline-dash" href="{{ url_for('patients') }}">Clear</a>{% endif %}
+    </form>
+
+    <div class="table-responsive">
+        <table class="dashboard-table patients-table">
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Registered</th>
+                    <th><span class="visually-hidden">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for patient in patients %}
+                <tr>
+                    <td>
+                        <a class="patient-table-name" href="{{ url_for('patient_profile', patient_id=patient.patient_id) }}">
+                            <span class="patient-avatar">{{ (patient.name or '?')[:1]|upper }}</span>
+                            <strong>{{ patient.name or 'Unnamed patient' }}</strong>
+                        </a>
+                    </td>
+                    <td>{{ patient.age or '&mdash;'|safe }}</td>
+                    <td>{{ patient.gender or '&mdash;'|safe }}</td>
+                    <td>{{ patient.phone or '&mdash;'|safe }}</td>
+                    <td class="patient-email-cell">{{ patient.email or '&mdash;'|safe }}</td>
+                    <td>{{ (patient.created_at or '&mdash;')[:10]|safe }}</td>
+                    <td>
+                        <a class="patient-view-link" href="{{ url_for('patient_profile', patient_id=patient.patient_id) }}" aria-label="View {{ patient.name or 'patient' }} profile">
+                            <i class="bi bi-arrow-up-right-square"></i> View
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7" class="patients-empty"><i class="bi bi-person-lines-fill"></i><strong>No patients found</strong><span>Try a different name, phone number or email.</span></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if page_count > 1 %}
+    <nav class="patients-pagination" aria-label="Patient pages">
+        <span>Page {{ page }} of {{ page_count }}</span>
+        <div>
+            {% if page > 1 %}<a class="btn btn-outline-dash" href="{{ url_for('patients', search=search, page=page - 1) }}"><i class="bi bi-arrow-left"></i> Previous</a>{% endif %}
+            {% if page < page_count %}<a class="btn btn-outline-dash" href="{{ url_for('patients', search=search, page=page + 1) }}">Next <i class="bi bi-arrow-right"></i></a>{% endif %}
+        </div>
+    </nav>
+    {% endif %}
+</section>
+{% endblock %}

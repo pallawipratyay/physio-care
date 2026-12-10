@@ -1,0 +1,83 @@
+{% extends "patient_layout.html" %}
+{% block patient_title %}{{ patient.name or 'Patient' }} | Patient Profile{% endblock %}
+{% block patient_heading %}Patient Profile{% endblock %}
+{% block patient_content %}
+<section class="patient-profile-hero">
+    <div class="profile-identity">
+        <span class="profile-avatar"><i class="bi bi-person-fill"></i></span>
+        <div>
+            <p class="profile-eyebrow">PATIENT RECORD</p>
+            <h2>{{ patient.name or 'Unnamed patient' }}</h2>
+            <p>{{ patient.phone or 'No phone recorded' }}{% if patient.email %}<span class="identity-divider">&middot;</span>{{ patient.email }}{% endif %}</p>
+        </div>
+    </div>
+    <a class="btn btn-primary-dash" href="{{ url_for('edit_patient', patient_id=patient.patient_id) }}"><i class="bi bi-pencil-square"></i> Edit Patient</a>
+</section>
+
+<section class="patient-info-grid" aria-label="Patient details">
+    <article class="patient-info-item"><span>Age</span><strong>{{ patient.age or 'Not recorded' }}{% if patient.age %} years{% endif %}</strong></article>
+    <article class="patient-info-item"><span>Gender</span><strong>{{ patient.gender or 'Not recorded' }}</strong></article>
+    <article class="patient-info-item"><span>Phone</span><strong>{{ patient.phone or 'Not recorded' }}</strong></article>
+    <article class="patient-info-item"><span>Email</span><strong>{{ patient.email or 'Not recorded' }}</strong></article>
+    <article class="patient-info-item"><span>Registered</span><strong>{{ (patient.created_at or 'Not recorded')[:10] }}</strong></article>
+    <article class="patient-info-item patient-address"><span>Address</span><strong>{{ patient.address or 'Not recorded' }}</strong></article>
+</section>
+
+<section class="panel patient-history-panel">
+    <div class="patients-panel-heading">
+        <div>
+            <h2>Appointments &amp; Treatment</h2>
+            <p>{{ appointments|length }} appointment{{ '' if appointments|length == 1 else 's' }} on record</p>
+        </div>
+        <a class="btn btn-outline-dash" href="{{ url_for('patients') }}"><i class="bi bi-arrow-left"></i> Patient list</a>
+    </div>
+
+    <div class="patient-appointment-list">
+        {% for appointment in appointments %}
+        <article class="patient-appointment">
+            <div class="appointment-history-heading">
+                <div>
+                    <span class="history-date"><i class="bi bi-calendar3"></i> {{ appointment.date or 'Date not set' }}{% if appointment.preferred_time %} &middot; {{ appointment.preferred_time }}{% endif %}</span>
+                    {% if appointment.date %}<span class="visit-kind">{% if appointment.date >= today %}Upcoming{% else %}Previous{% endif %}</span>{% endif %}
+                </div>
+                <span class="status-badge {{ (appointment.status or 'Pending')|lower }}">{{ appointment.status or 'Pending' }}</span>
+            </div>
+            <div class="appointment-history-details">
+                <div><span>Problem / reason</span><strong>{{ appointment.problem or 'Not recorded' }}</strong></div>
+                <div><span>Address</span><strong>{{ appointment.address or 'Not recorded' }}</strong></div>
+            </div>
+            {% if appointment.followups %}
+            <div class="treatment-history">
+                <h3><i class="bi bi-clipboard2-pulse"></i> Follow-up &amp; treatment</h3>
+                {% for followup in appointment.followups %}
+                <div class="treatment-entry">
+                    <div class="treatment-entry-date">{{ (followup.created_at or 'Follow-up')[:16] }}</div>
+                    <dl>
+                        {% if followup.clinical_findings %}<div><dt>Clinical findings</dt><dd>{{ followup.clinical_findings }}</dd></div>{% endif %}
+                        {% if followup.pain_scale %}<div><dt>Pain scale</dt><dd>{{ followup.pain_scale }}</dd></div>{% endif %}
+                        {% if followup.diagnosis %}<div><dt>Diagnosis</dt><dd>{{ followup.diagnosis }}</dd></div>{% endif %}
+                        {% if followup.treatment_given %}<div><dt>Treatment</dt><dd>{{ followup.treatment_given }}</dd></div>{% endif %}
+                        {% if followup.exercise_prescription %}<div><dt>Exercises</dt><dd>{{ followup.exercise_prescription }}</dd></div>{% endif %}
+                        {% if followup.medicine_advice %}<div><dt>Advice</dt><dd>{{ followup.medicine_advice }}</dd></div>{% endif %}
+                        {% if followup.precautions %}<div><dt>Precautions</dt><dd>{{ followup.precautions }}</dd></div>{% endif %}
+                        {% if followup.next_visit_date %}<div><dt>Next visit</dt><dd>{{ followup.next_visit_date }}</dd></div>{% endif %}
+                        {% if followup.additional_notes %}<div><dt>Notes</dt><dd>{{ followup.additional_notes }}</dd></div>{% endif %}
+                    </dl>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="no-treatment-history">No follow-up records for this appointment.</p>
+            {% endif %}
+            <div class="appointment-history-actions">
+                <a href="{{ url_for('view_appointment', id=appointment.id) }}"><i class="bi bi-eye"></i> Appointment details</a>
+                <a href="{{ url_for('followup', id=appointment.id) }}"><i class="bi bi-clipboard2-plus"></i> Add follow-up</a>
+                <a href="{{ url_for('patient_report', id=appointment.id) }}"><i class="bi bi-file-earmark-text"></i> Report</a>
+            </div>
+        </article>
+        {% else %}
+        <div class="patients-empty"><i class="bi bi-calendar2-x"></i><strong>No appointments linked</strong><span>Appointments will appear here when linked to this patient.</span></div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

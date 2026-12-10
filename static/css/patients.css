@@ -1,0 +1,555 @@
+.patients-panel,
+.patient-history-panel,
+.patient-edit-panel {
+    padding: 22px 24px;
+}
+
+.patients-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.patients-panel-heading h2 {
+    margin: 0;
+    color: var(--navy-dark);
+    font-size: 1.12rem;
+    font-weight: 750;
+}
+
+.patients-panel-heading p {
+    margin: 5px 0 0;
+    color: var(--text-muted);
+    font-size: 0.86rem;
+}
+
+.patients-panel-heading .btn,
+.patient-search .btn,
+.patient-profile-hero .btn,
+.patient-edit-actions .btn,
+.patients-pagination .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: var(--radius-sm);
+    padding: 9px 13px;
+    font-size: 0.86rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.patient-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.patient-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(460px, 100%);
+    min-height: 42px;
+    padding: 0 13px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--text-muted);
+}
+
+.patient-search-box:focus-within {
+    border-color: var(--medical-blue);
+    box-shadow: 0 0 0 3px rgba(26, 140, 255, 0.12);
+}
+
+.patient-search-box input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    color: var(--text-dark);
+    background: transparent;
+    font: inherit;
+}
+
+.patients-table {
+    min-width: 850px;
+}
+
+.patient-table-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-dark);
+    text-decoration: none;
+}
+
+.patient-table-name:hover,
+.patient-view-link:hover {
+    color: var(--medical-blue);
+}
+
+.patient-table-name strong {
+    font-size: 0.88rem;
+}
+
+.patient-avatar,
+.profile-avatar {
+    display: inline-grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--medical-blue-light);
+    color: var(--navy-medium);
+    font-weight: 750;
+}
+
+.patient-email-cell {
+    max-width: 210px;
+    overflow-wrap: anywhere;
+}
+
+.patient-view-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--navy-medium);
+    font-size: 0.84rem;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.patients-empty {
+    height: 170px;
+    text-align: center !important;
+    color: var(--text-muted);
+}
+
+.patients-empty > * {
+    display: block;
+    margin: 5px auto;
+}
+
+.patients-empty i {
+    color: #8ab8e8;
+    font-size: 1.6rem;
+}
+
+.patients-empty strong {
+    color: var(--text-dark);
+}
+
+.patients-empty span {
+    font-size: 0.84rem;
+}
+
+.patients-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-top: 16px;
+    color: var(--text-muted);
+    font-size: 0.86rem;
+}
+
+.patients-pagination > div {
+    display: flex;
+    gap: 8px;
+}
+
+.patient-profile-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    background: linear-gradient(110deg, #fff 0%, #f1f8ff 100%);
+    box-shadow: var(--shadow-sm);
+}
+
+.profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.profile-avatar {
+    width: 58px;
+    height: 58px;
+    font-size: 1.5rem;
+}
+
+.profile-identity h2 {
+    margin: 0;
+    color: var(--navy-dark);
+    font-size: 1.35rem;
+    font-weight: 780;
+    overflow-wrap: anywhere;
+}
+
+.profile-identity p:last-child {
+    margin: 5px 0 0;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+}
+
+.profile-eyebrow {
+    margin: 0 0 3px;
+    color: #3979b5;
+    font-size: 0.68rem;
+    font-weight: 750;
+}
+
+.identity-divider {
+    margin: 0 8px;
+    color: #9aacc0;
+}
+
+.patient-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 18px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.patient-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 16px 18px;
+    border-right: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.patient-info-item:nth-child(3n) {
+    border-right: 0;
+}
+
+.patient-info-item:nth-last-child(-n + 3) {
+    border-bottom: 0;
+}
+
+.patient-info-item span,
+.appointment-history-details span {
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.patient-info-item strong,
+.appointment-history-details strong {
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.patient-address {
+    grid-column: span 2;
+    border-right: 0;
+}
+
+.patient-history-panel .patients-panel-heading {
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.patient-appointment-list {
+    display: grid;
+    gap: 14px;
+}
+
+.patient-appointment {
+    padding: 17px 18px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: #fff;
+}
+
+.appointment-history-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.history-date {
+    color: var(--navy-dark);
+    font-size: 0.93rem;
+    font-weight: 700;
+}
+
+.history-date i {
+    margin-right: 5px;
+    color: var(--medical-blue);
+}
+
+.visit-kind {
+    display: inline-block;
+    margin-left: 9px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #eef5fb;
+    color: #51677e;
+    font-size: 0.7rem;
+    font-weight: 650;
+}
+
+.appointment-history-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px 20px;
+    margin-top: 14px;
+}
+
+.appointment-history-details > div {
+    display: grid;
+    gap: 4px;
+}
+
+.treatment-history {
+    margin-top: 16px;
+    padding: 14px 15px;
+    border-left: 3px solid #65a8e8;
+    background: #f5f9fd;
+}
+
+.treatment-history h3 {
+    margin: 0 0 12px;
+    color: var(--navy-medium);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.treatment-entry + .treatment-entry {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #dfeaf4;
+}
+
+.treatment-entry-date {
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
+.treatment-entry dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 20px;
+    margin: 0;
+}
+
+.treatment-entry dl > div {
+    min-width: 0;
+}
+
+.treatment-entry dt {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+}
+
+.treatment-entry dd {
+    margin: 2px 0 0;
+    color: var(--text-dark);
+    font-size: 0.84rem;
+    overflow-wrap: anywhere;
+}
+
+.no-treatment-history {
+    margin: 14px 0 0;
+    color: var(--text-light);
+    font-size: 0.82rem;
+}
+
+.appointment-history-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-light);
+}
+
+.appointment-history-actions a {
+    color: var(--navy-medium);
+    font-size: 0.8rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.appointment-history-actions a:hover {
+    color: var(--medical-blue);
+}
+
+.patient-edit-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.patient-edit-form label {
+    display: grid;
+    gap: 7px;
+    color: var(--text-dark);
+    font-size: 0.84rem;
+    font-weight: 650;
+}
+
+.patient-edit-form input,
+.patient-edit-form select,
+.patient-edit-form textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--text-dark);
+    font: inherit;
+    font-weight: 400;
+}
+
+.patient-edit-form input:focus,
+.patient-edit-form select:focus,
+.patient-edit-form textarea:focus {
+    border-color: var(--medical-blue);
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(26, 140, 255, 0.12);
+}
+
+.patient-edit-form .edit-address {
+    grid-column: 1 / -1;
+}
+
+.patient-edit-form textarea {
+    resize: vertical;
+}
+
+.patient-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    grid-column: 1 / -1;
+    padding-top: 4px;
+}
+
+@media (max-width: 767px) {
+    .patients-panel,
+    .patient-history-panel,
+    .patient-edit-panel {
+        padding: 17px 14px;
+    }
+
+    .patients-panel-heading {
+        align-items: flex-start;
+    }
+
+    .patients-panel-heading .records-badge {
+        flex: 0 0 auto;
+    }
+
+    .patient-search {
+        align-items: stretch;
+        flex-wrap: wrap;
+    }
+
+    .patient-search-box {
+        width: 100%;
+    }
+
+    .patients-table {
+        min-width: 780px;
+    }
+
+    .patient-profile-hero {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .patient-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .patient-info-item,
+    .patient-info-item:nth-child(3n) {
+        border-right: 1px solid var(--border-light);
+        border-bottom: 1px solid var(--border-light);
+    }
+
+    .patient-info-item:nth-child(2n) {
+        border-right: 0;
+    }
+
+    .patient-info-item:nth-last-child(-n + 2) {
+        border-bottom: 0;
+    }
+
+    .patient-address {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 520px) {
+    .patient-search .btn {
+        flex: 1;
+    }
+
+    .profile-identity {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .profile-avatar {
+        width: 46px;
+        height: 46px;
+        font-size: 1.2rem;
+    }
+
+    .profile-identity h2 {
+        font-size: 1.12rem;
+    }
+
+    .patient-info-item {
+        padding: 13px 12px;
+    }
+
+    .appointment-history-heading {
+        align-items: flex-start;
+    }
+
+    .appointment-history-details,
+    .treatment-entry dl,
+    .patient-edit-form {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-edit-form .edit-address,
+    .patient-edit-actions {
+        grid-column: auto;
+    }
+
+    .patients-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

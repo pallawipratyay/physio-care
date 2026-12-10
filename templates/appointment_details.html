@@ -1,84 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Appointment Details</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body class="dashboard-page">
-    <div class="details-page">
-        <div class="details-panel">
-            <div class="form-heading">
-                <div>
-                    <h1>Appointment Details</h1>
-                    <p>Patient record, appointment status and doctor notes.</p>
-                </div>
-
-                <div class="dashboard-actions">
-                    <a href="/edit_appointment/{{ patient[0] }}" class="add-btn">Edit</a>
-                    <a href="/dashboard" class="back">Back</a>
-                </div>
+{% extends "base.html" %}
+{% block title %}Appointment Details | Doctor Dashboard{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">{% endblock %}
+{% block body_class %}dashboard-body{% endblock %}
+{% block content %}
+<main class="form-page">
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <h1>Appointment Details</h1>
+                <p>Patient record, appointment status and clinical history.</p>
             </div>
-
-            <div class="details-status">
-                <span class="status-pill status-{{ patient[8]|lower }}">{{ patient[8] }}</span>
-                <span>Appointment ID: {{ patient[0] }}</span>
-            </div>
-
-            <div class="details-grid">
-                <div class="box">
-                    <div class="label">Patient Name</div>
-                    {{ patient[1] }}
-                </div>
-
-                <div class="box">
-                    <div class="label">Phone</div>
-                    {{ patient[2] }}
-                </div>
-
-                <div class="box">
-                    <div class="label">Email</div>
-                    {{ patient[3] }}
-                </div>
-
-                <div class="box">
-                    <div class="label">Age</div>
-                    {{ patient[4] }}
-                </div>
-
-                <div class="box">
-                    <div class="label">Appointment Date</div>
-                    {{ patient[5] }}
-                </div>
-
-                <div class="box">
-                    <div class="label">Address</div>
-                    {{ patient[6] }}
-                </div>
-
-                <div class="box full-row">
-                    <div class="label">Health Problem</div>
-                    {{ patient[7] }}
-                </div>
-
-                <div class="box full-row">
-                    <div class="label">Doctor Notes</div>
-                    {% if patient[9] %}
-                    {{ patient[9] }}
-                    {% else %}
-                    No follow-up notes added yet.
-                    {% endif %}
-                </div>
-            </div>
-
-            <div class="details-actions">
-                <a href="/confirm/{{ patient[0] }}" class="add-btn">Confirm</a>
-                <a href="/complete/{{ patient[0] }}" class="complete-btn">Complete</a>
-                <a href="/cancel/{{ patient[0] }}" class="cancel-btn">Cancel</a>
-                <a href="/followup/{{ patient[0] }}" class="note-btn">Follow Up</a>
+            <div class="dashboard-actions">
+                <a class="btn btn-sky" href="{{ url_for('edit_appointment', id=patient.id) }}">Edit</a>
+                <a class="btn btn-light" href="{{ url_for('dashboard') }}">Back</a>
             </div>
         </div>
-    </div>
-</body>
-</html>
+        <div class="detail-grid">
+            <div><span>Patient Name</span><strong>{{ patient.name }}</strong></div>
+            <div><span>Phone</span><strong>{{ patient.contact }}</strong></div>
+            <div><span>Email</span><strong>{{ patient.email }}</strong></div>
+            <div><span>Age / Gender</span><strong>{{ patient.age }} / {{ patient.gender or 'Not specified' }}</strong></div>
+            <div><span>Appointment</span><strong>{{ patient.date }} at {{ patient.preferred_time or 'Flexible' }}</strong></div>
+            <div><span>Status</span><strong class="status-pill status-{{ patient.status|lower }}">{{ patient.status }}</strong></div>
+            <div class="full-row"><span>Address</span><strong>{{ patient.address }}</strong></div>
+            <div class="full-row"><span>Problem</span><strong>{{ patient.problem }}</strong></div>
+        </div>
+        <div class="dashboard-actions mt-4">
+            <a class="btn btn-primary" href="{{ url_for('confirm', id=patient.id) }}">Confirm</a>
+            <a class="btn btn-success" href="{{ url_for('complete', id=patient.id) }}">Complete</a>
+            <a class="btn btn-danger" href="{{ url_for('cancel', id=patient.id) }}">Cancel</a>
+            <a class="btn btn-secondary" href="{{ url_for('followup', id=patient.id) }}">Follow-up</a>
+            <a class="btn btn-outline-primary" href="{{ url_for('patient_report', id=patient.id) }}">Report</a>
+        </div>
+    </section>
+    <section class="panel mt-4">
+        <div class="panel-heading"><h2>Previous Follow-up History</h2></div>
+        {% for item in followups %}
+        <article class="history-item">
+            <strong>{{ item.created_at }}</strong>
+            <p><b>Pain Scale:</b> {{ item.pain_scale or 'N/A' }} | <b>Diagnosis:</b> {{ item.diagnosis or 'N/A' }}</p>
+            <p>{{ item.additional_notes or item.treatment_given }}</p>
+        </article>
+        {% else %}
+        <p class="empty-state">No follow-up history has been saved yet.</p>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}

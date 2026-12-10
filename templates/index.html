@@ -1,83 +1,147 @@
-﻿<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Physiotherapy Website</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body class="home-page">
-    <nav class="navbar">
-        <a href="/" class="logo" aria-label="Physio Care Home">
-            <img src="{{ url_for('static', filename='images/logo3.png') }}" alt="Physio Care Logo">
+{% extends "base.html" %}
+{% block title %}Expert Physiotherapy Care | Dr. Pranav Pratyay{% endblock %}
+
+{% block content %}
+<div class="loading-screen" id="loadingScreen">
+    <div class="pulse-mark"></div>
+</div>
+
+<nav class="navbar navbar-expand-lg clinic-nav fixed-top">
+    <div class="container">
+        <a class="navbar-brand brand-lockup" href="{{ url_for('home') }}">
+            <img src="{{ url_for('static', filename='images/logo3.png') }}" alt="Dr. Pranav Pratyay clinic logo">
+            <span>Pranav Physio</span>
         </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('services') }}">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('testimonials') }}">Testimonials</a></li>
 
-        <ul class="nav-links">
-            <li><a href="/">Home</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="/login" class="login-btn">Doctor Login</a></li>
-        </ul>
-    </nav>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
 
-    <main>
-        <section class="hero-section" id="home">
-            <div class="hero-content">
-                <p class="eyebrow">PHYSIOTHERAPIST</p>
-                <h1>Expert Physiotherapy Care</h1>
-                <p class="hero-subtitle">Helping you recover faster and live pain-free.</p>
+                <li class="nav-item"><a class="btn btn-sky ms-lg-3" href="{{ url_for('login') }}">Doctor Login</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
 
-                <button class="btn" onclick="openForm()">BOOK NOW</button>
-
-                <div class="contact-info" id="contact">
-                    <h2>Contact Us</h2>
-
-                    <div class="contact-avatar">
-                        <img src="{{ url_for('static', filename='images/doctor.png') }}" alt="Dr. Pranav Pratyay">
+<main>
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7" data-aos="fade-up">
+                    <p class="eyebrow">BPT, MPT (MSK & Orthopaedic)</p>
+                    <h1>Expert Physiotherapy Care</h1>
+                    <p class="hero-subtitle">Personalized rehabilitation for sports injury, back pain, neck pain, knee pain, manual therapy, post surgery recovery and home physiotherapy in Raipur.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-sky btn-lg" type="button" data-open-appointment>Book Appointment</button>
+                        <a class="btn btn-outline-light btn-lg" href="#contact">Contact Clinic</a>
                     </div>
+                    <div class="stats-grid hero-stats">
+                        <div class="stat-card"><strong data-count="500">0</strong><span>Happy Patients</span></div>
+                        <div class="stat-card"><strong data-count="600">0</strong><span>Successful Treatments</span></div>
+                        <div class="stat-card"><strong data-count="3">0</strong><span>Years Experience</span></div>
+                        <div class="stat-card"><strong>24/7</strong><span>Support</span></div>
+                    </div>
+                </div>
+                <div class="col-lg-5" data-aos="fade-left">
+                    <div class="hero-image-wrap">
+                        <img src="{{ url_for('static', filename='images/doctor2.png') }}" alt="Physiotherapy care by Dr. Pranav Pratyay">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                    <h3>Dr. Pranav Pratyay</h3>
-                    <div class="details">
-                        <p>BPT , MPT (MSK & Orthopaedic)</p>
-                   </div>
-                    <p>Phone: +91 7903209376</p>
-                    <p>Email: pranavpratyay@gmail.com</p>
-                    <p>Location: Raipur, Chhattisgarh, India</p>
+    <section class="section band-white" id="about-preview">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <img class="doctor-portrait" src="{{ url_for('static', filename='images/doctor.png') }}" alt="Dr. Pranav Pratyay">
+                </div>
+                <div class="col-lg-7" data-aos="fade-up">
+                    <p class="section-kicker">About Doctor</p>
+                    <h2>Dr. Pranav Pratyay</h2>
+                    <p class="lead">A specialist physiotherapist focused on musculoskeletal and orthopaedic rehabilitation, combining clinical assessment, manual therapy, targeted exercise and patient education.</p>
+                    <div class="feature-list">
+                        <span>Sports Injury Rehabilitation</span>
+                        <span>Post Surgery Rehabilitation</span>
+                        <span>Back, Neck and Knee Pain</span>
+                        <span>Home Physiotherapy</span>
+                    </div>
+                    <a class="btn btn-primary-soft" href="{{ url_for('about') }}">View Profile</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services-preview">
+        <div class="container">
+            <div class="section-heading" data-aos="fade-up">
+                <p class="section-kicker">Why Choose Us</p>
+                <h2>Evidence-led care, guided recovery</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="contact-panel h-100">
+                        <h2 style="margin-bottom: 10px; color: var(--navy);">Personalized treatment</h2>
+                        <p style="margin: 0; color: var(--muted); line-height: 1.6;">Assessment-first approach with tailored manual therapy and exercises.</p>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="60">
+                    <div class="contact-panel h-100">
+                        <h2 style="margin-bottom: 10px; color: var(--navy);">Safe progression</h2>
+                        <p style="margin: 0; color: var(--muted); line-height: 1.6;">Structured recovery plan for sports, pain and post-surgery rehabilitation.</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="hero-image">
-                <img src="{{ url_for('static', filename='images/doctor2.png') }}" alt="Physiotherapy care">
+            <div class="text-center mt-4">
+                <a class="btn btn-sky" href="{{ url_for('services') }}">Explore Services</a>
             </div>
-        </section>
-    </main>
-
-    <div class="popup-form" id="appointmentForm">
-        <div class="form-content">
-            <button type="button" class="close-btn" onclick="closeForm()" aria-label="Close appointment form">x</button>
-
-            <h2>Book Appointment</h2>
-
-            <form action="/book_appointment" method="POST">
-                <input type="text" name="name" placeholder="Patient Name" required>
-                <input type="tel" name="contact" placeholder="Phone Number" required>
-                <input type="number" name="age" placeholder="Age" required>
-                <input type="email" name="email" placeholder="Patient Email" required>
-                <input type="date" name="date" required>
-                <textarea name="address" placeholder="Address" required></textarea>
-                <textarea name="problem" placeholder="Health Problem" required></textarea>
-                <button type="submit">Confirm Appointment</button>
-            </form>
         </div>
-    </div>
+    </section>
 
-    <script>
-        function openForm() {
-            document.getElementById("appointmentForm").style.display = "flex";
-        }
 
-        function closeForm() {
-            document.getElementById("appointmentForm").style.display = "none";
-        }
-    </script>
-</body>
-</html>
+
+    <section class="section band-white" id="contact">
+        <div class="container">
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="contact-panel">
+                        <img src="{{ url_for('static', filename='images/doctor.png') }}" alt="Dr. Pranav Pratyay">
+                        <h2>Contact Clinic</h2>
+                        <p><strong>Phone:</strong> +91 7903209376</p>
+                        <p><strong>Email:</strong> pranavpratyay@gmail.com</p>
+                        <p><strong>Location:</strong> Raipur, Chhattisgarh, India</p>
+                        <p><strong>Working Hours:</strong> Monday to Saturday, 9:00 AM - 8:00 PM</p>
+                        <p><strong>Emergency Contact:</strong> +91 7903209376</p>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <a class="btn btn-success" href="https://wa.me/917903209376" target="_blank" rel="noreferrer">WhatsApp</a>
+                            <a class="btn btn-sky" href="tel:+917903209376">Call Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="map-panel">
+                        <iframe title="Raipur clinic location" src="https://www.google.com/maps?q=Raipur,%20Chhattisgarh,%20India&output=embed" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+{% include "footer.html" %}
+{% include "appointment_modal.html" %}
+<button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">Up</button>
+<a class="float-action whatsapp" href="https://wa.me/917903209376" target="_blank" rel="noreferrer" aria-label="WhatsApp">WA</a>
+<a class="float-action call" href="tel:+917903209376" aria-label="Call">Call</a>
+{% endblock %}
+

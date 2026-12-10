@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{% block patient_title %}Patients | Doctor Dashboard{% endblock %}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/patients.css') }}">
+{% endblock %}
+{% block body_class %}dashboard-body{% endblock %}
+{% block content %}
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+    <i class="bi bi-list"></i>
+</button>
+
+<div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <img src="{{ url_for('static', filename='images/logo3.png') }}" alt="Clinic logo">
+            <span>Doctor Panel</span>
+        </div>
+        <nav>
+            <span class="sidebar-nav-label">Main Menu</span>
+            <a class="{% if active_page == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+            <a class="{% if active_page == 'patients' %}active{% endif %}" href="{{ url_for('patients') }}">
+                <i class="bi bi-people"></i> Patients
+            </a>
+            <a href="{{ url_for('add_appointment') }}">
+                <i class="bi bi-calendar-check"></i> Appointments
+            </a>
+            <a href="{{ url_for('reports') }}">
+                <i class="bi bi-file-text"></i> Reports
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="{{ url_for('logout') }}">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+        <div class="main-inner">
+            <header class="dashboard-header">
+                <div class="welcome-section">
+                    <p>Pranav Physio Clinic</p>
+                    <h1>{% block patient_heading %}Patients{% endblock %}</h1>
+                </div>
+                <div class="dashboard-actions">
+                    <a class="btn btn-primary-dash" href="{{ url_for('add_appointment') }}">
+                        <i class="bi bi-plus-circle"></i> Add Appointment
+                    </a>
+                    <a class="btn btn-outline-dash" href="{{ url_for('home') }}">
+                        <i class="bi bi-eye"></i> View Site
+                    </a>
+                </div>
+            </header>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            {% block patient_content %}{% endblock %}
+        </div>
+    </main>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

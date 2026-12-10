@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Appointment Booked | Dr. Pranav Pratyay{% endblock %}
+{% block content %}
+<main class="success-page">
+    <section class="success-card">
+        <img src="{{ url_for('static', filename='images/logo3.png') }}" alt="Clinic logo">
+        <p class="section-kicker">Appointment Submitted</p>
+        <h1>Thank you, {{ appointment.name }}</h1>
+        <p>Your appointment request has been saved. The clinic will contact you on {{ appointment.contact }} for confirmation.</p>
+        <div class="detail-grid">
+            <div><span>Date</span><strong>{{ appointment.date }}</strong></div>
+            <div><span>Time</span><strong>{{ appointment.preferred_time }}</strong></div>
+            <div><span>Email</span><strong>{{ appointment.email }}</strong></div>
+            <div><span>Problem</span><strong>{{ appointment.problem }}</strong></div>
+        </div>
+        {% if not email_sent %}
+        <p class="email-note">Email delivery is not configured on this machine, but the appointment is stored in the clinic dashboard.</p>
+        {% endif %}
+        <a class="btn btn-sky" href="{{ url_for('home') }}">Back to Home</a>
+    </section>
+</main>
+{% endblock %}

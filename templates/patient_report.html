@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Patient Report | Dr. Pranav Pratyay{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">{% endblock %}
+{% block body_class %}dashboard-body{% endblock %}
+{% block content %}
+<main class="form-page report-page">
+    <section class="panel">
+        <div class="panel-heading no-print">
+            <div>
+                <h1>Patient Report</h1>
+                <p>Printable clinical summary for {{ patient.name }}.</p>
+            </div>
+            <div class="dashboard-actions">
+                <button class="btn btn-sky" type="button" onclick="window.print()">Print</button>
+                <a class="btn btn-outline-primary" href="{{ url_for('patient_report_pdf', id=patient.id) }}">Download PDF</a>
+                <a class="btn btn-light" href="{{ url_for('reports') }}">Reports</a>
+            </div>
+        </div>
+        <div class="report-letter">
+            <h2>Dr. Pranav Pratyay Physiotherapy Clinic</h2>
+            <p>BPT, MPT (MSK & Orthopaedic) | Raipur, Chhattisgarh | +91 7903209376</p>
+            <hr>
+            <div class="detail-grid">
+                <div><span>Patient</span><strong>{{ patient.name }}</strong></div>
+                <div><span>Phone</span><strong>{{ patient.contact }}</strong></div>
+                <div><span>Age / Gender</span><strong>{{ patient.age }} / {{ patient.gender }}</strong></div>
+                <div><span>Appointment</span><strong>{{ patient.date }} {{ patient.preferred_time }}</strong></div>
+                <div class="full-row"><span>Problem</span><strong>{{ patient.problem }}</strong></div>
+            </div>
+            <h3>Follow-up Notes</h3>
+            {% for item in followups %}
+            <article class="history-item">
+                <strong>{{ item.created_at }}</strong>
+                <p><b>Clinical Findings:</b> {{ item.clinical_findings }}</p>
+                <p><b>Diagnosis:</b> {{ item.diagnosis }}</p>
+                <p><b>Treatment:</b> {{ item.treatment_given }}</p>
+                <p><b>Exercise:</b> {{ item.exercise_prescription }}</p>
+                <p><b>Next Visit:</b> {{ item.next_visit_date }}</p>
+            </article>
+            {% else %}
+            <p>No follow-up notes recorded.</p>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+{% endblock %}

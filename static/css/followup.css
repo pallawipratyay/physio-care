@@ -1,0 +1,10 @@
+.followup-grid textarea {
+    min-height: 132px;
+}
+
+.history-grid p {
+    margin: 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: #ffffff;
+}
